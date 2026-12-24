@@ -1921,6 +1921,26 @@ function onAIToolRegistryUnregister( event, interceptData ) {
 
 ***
 
+## ⚖️ Decision Events (3.9.0)
+
+See [Decisions](../main-components/decisions/README.md). Token usage of a decision also fires `onAITokenCount` with `operation: "decision"`.
+
+| Event | When | Event data |
+|---|---|---|
+| `beforeAIDecide` | Before a provider is asked (not on a cache hit) | `decisionRequest`, `service` |
+| `afterAIDecide` | After it answered | `decisionRequest`, `service`, `result` |
+| `onAIDecisionRequest` | Before the HTTP request | `dataPacket`, `decisionRequest`, `provider` |
+| `onAIDecisionResponse` | After the HTTP response | `decisionRequest`, `response`, `rawResponse`, `provider` |
+| `onAIDecisionGuard` | After each `DecisionGuardMiddleware` check | `stage`, `toolName`, `question`, `probability`, `action`, `reason`, `shadow`, `timestamp` |
+
+```javascript
+BoxRegisterInterceptor( event => {
+    writeLog( text: "Guard #event.stage#: #event.action#", log: "ai" )
+}, "onAIDecisionGuard" )
+```
+
+***
+
 ## 💡 Common Use Cases
 
 ### 1. Request Logging and Monitoring

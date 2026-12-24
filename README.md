@@ -62,6 +62,7 @@ graph LR
 * **Middleware Pipeline**: Intercept and transform AI requests/responses with a powerful middleware system
 * **Audio & Speech**: Text-to-speech, speech-to-text, and audio translation across multiple providers
 * **Image Generation**: Generate images from text prompts with provider-agnostic API
+* **Decisions** (3.9.0): Typed yes/no, choice and score questions answered with probabilities, for routing, filtering and agent guardrails. See [Decisions](main-components/decisions/README.md)
 * **Web Search**: Real-time web search integration with agent tools and structured results
 * **Global Tool Registry**: Register tools by name once, reference by string everywhere
 * **Provider Capabilities**: Type-safe capability system — providers declare what they support, BIFs enforce it
@@ -97,6 +98,8 @@ BoxLang supports a variety of AI providers out of the box. You can also create c
 | **OpenRouter** | Gateway | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
 | **Perplexity** | Cloud | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
 | **Voyage** | Cloud | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ |
+
+**Decision providers** (3.9.0): TypeSafe, Novita, OpenRouter, Perplexity, Cloudflare and OpenAI answer [`aiDecide()`](main-components/decisions/README.md). TypeSafe and Novita are used for decisions only.
 
 > **Legend:** Vision support requires a multimodal model from the provider (e.g., `gpt-4o`, `claude-3`, `gemini-2.0`). Audio covers text-to-speech/speech-to-text/translation, shown here only for providers whose *only* capability is audio (ElevenLabs, Cartesia) — see [Audio/Speech](main-components/audio/README.md) for the full per-provider TTS/STT matrix. OpenRouter capabilities depend on the selected underlying model.
 
@@ -205,6 +208,7 @@ BoxLang AI provides a comprehensive set of BIFs for different AI operations. You
 | `aiChatAsync()`   | Non-blocking chat request      | Future      | Background processing, parallel requests |
 | `aiChatRequest()` | Build structured chat requests | AiChatRequest   | Complex requests with tools              |
 | `aiChatStream()`  | Real-time streaming responses  | void        | Live chat, progressive output            |
+| `aiDecide()` | Typed questions answered with probabilities (3.9.0) | AiDecisionResponse | Spam checks, routing |
 | `aiService()` | Get AI service instances | Service     | Multi-provider management |
 
 ### 🏗️ Pipeline Components

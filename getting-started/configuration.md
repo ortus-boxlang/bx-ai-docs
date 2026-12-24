@@ -70,6 +70,14 @@ See [Profiles](../main-components/profiles.md) for agents, switching and listing
 "embeddings": { "defaultProvider": "openai", "defaultModel": "text-embedding-3-small" }
 ```
 
+## Decisions
+
+Since 3.9.0. Defaults for [`aiDecide()`](../main-components/decisions/README.md):
+
+```json
+"decisions": { "defaultProvider": "typesafe", "defaultModel": "", "defaultApiKey": "" }
+```
+
 ## Logging
 
 | Setting | Default | What it does |

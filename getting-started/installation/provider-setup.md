@@ -410,6 +410,30 @@ Browse all models in the [Workers AI model catalog](https://developers.cloudflar
 
 ***
 
+### ⚖️ TypeSafe (decisions, 3.9.0)
+
+The maker of the Jev decision models. Used with [`aiDecide()`](../../main-components/decisions/README.md), not chat.
+
+```bash
+export TYPESAFE_API_KEY="..."
+```
+
+```javascript
+aiDecide().provider( "typesafe" ).yesNo( "isSpam", "Is this spam?" ).run( message )
+```
+
+### ⚖️ Novita (decisions, 3.9.0)
+
+Jev (`jev-1.14`, the default, or `jev-1.13`) and `autotrust/jev-27b-vl`, which also reads images.
+
+```bash
+export NOVITA_API_KEY="..."
+```
+
+```javascript
+aiDecide().provider( "novita" ).yesNo( "isSpam", "Is this spam?" ).run( message )
+```
+
 ### 🟠 Mistral
 
 **Best for**: European data residency, balanced performance/cost

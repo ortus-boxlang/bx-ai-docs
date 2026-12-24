@@ -57,6 +57,7 @@ Load and process documents for RAG workflows.
 
 * [**`aiDocuments()`**](aidocuments.md) - Load documents with fluent API
 * [**`aiChunk()`**](aichunk.md) - Chunk text into segments
+* [**`aiDecide()`**](aidecide.md) - Typed questions answered with probabilities (3.9.0)
 * [**`aiEmbed()`**](aiembed.md) - Generate vector embeddings
 
 ### 🔄 Transformation & Pipelines
@@ -281,6 +282,7 @@ docs = aiDocuments( "/path" )
 | [`aiChunk()`](aichunk.md)             | Documents | Chunk text into segments    |
 | [`aiDecisionStore()`](aidecisionstore.md) | HITL  | Durable approval-grant store |
 | [`aiDocuments()`](aidocuments.md)     | Documents | Load documents for RAG      |
+| [`aiDecide()`](aidecide.md)           | Decisions | Typed questions, 3.9.0      |
 | [`aiEmbed()`](aiembed.md)             | Documents | Generate embeddings         |
 | [`aiFence()`](aifence.md)             | Security  | Fence untrusted content      |
 | [`aiGateway()`](aigateway.md)         | Gateways  | Resolve a gateway by name    |
