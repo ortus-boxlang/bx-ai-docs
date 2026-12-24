@@ -902,6 +902,10 @@ factual = pipeline.run(
 * Unspecified parameters use defaults
 * Input bindings are separate from parameters
 
+{% hint style="info" %}
+Since BoxLang AI **3.9.0**, `to()` does not pass a step's API key, endpoint or headers on to the other steps, so one provider's key never reaches another. Each model keeps its own. Options you set on the pipeline or pass to `run()` still reach every step.
+{% endhint %}
+
 ### Options vs Parameters
 
 **Parameters** configure the **AI provider** (model, temperature, etc.) **Options** configure the **runnable behavior** (returnFormat, timeout, logging)

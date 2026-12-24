@@ -100,6 +100,8 @@ result = aiDecide( new ContactTriage() ).run( message )
 
 Add an image with `image()`. A data URI works with every provider that supports images. A URL only works where the provider fetches it (OpenAI and some OpenRouter models). Perplexity, Cloudflare and TypeSafe throw a clear error for a URL: the module never downloads it for you. Size and count limits differ per provider.
 
+`image()` returns a copy of the decision, so a reused decision sends only the images of that run. A [decision set](#decision-sets) that always judges a fixed image calls `addImage()` in `configure()`.
+
 {% hint style="warning" %}
 **TypeSafe images are in beta.** They are sent behind TypeSafe's `TypeSafe-Danger-Zone-Images` header, PNG and JPEG only, and may change.
 {% endhint %}
