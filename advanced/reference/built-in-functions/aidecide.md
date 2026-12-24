@@ -38,7 +38,9 @@ aiDecide( state, questions, params, options )
 | `provider( name, options )`, `model( name )`, `timeout( seconds )` | Configure the call |
 | `fallback( providers )`, `consensus( providers )`, `cacheFor( minutes )` | Resilience |
 | `ask( name, question )`, `yesNo()`, `choice()`, `score()` | Add questions |
-| `image( source )` | Judge an image too |
+| `image( source )` | Judge an image too: a data URI, or a URL where the provider fetches it |
+| `concurrency( limit )` | Items `filter()`, `rank()` and `selectTools()` judge at once, default 10 |
+| `retries( times )` | Retries of a 429 or 503, default 3, BoxLang 1.20+ |
 | `run( input, params, options )`, `runAsync()` | Answer |
 | `filter()`, `rank()`, `pick()`, `selectTools()`, `branch()` | [Collections and routing](../../../main-components/decisions/collections-and-routing.md) |
 | `evals( samples )` | Measure against labelled samples |

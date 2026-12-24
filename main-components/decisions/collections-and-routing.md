@@ -32,7 +32,7 @@ Sort from the highest score to the lowest. Pass your own levels, lowest first, a
 ordered = check.rank( tickets, "How urgent is this?" )
 ```
 
-`filter()`, `rank()` and `selectTools()` make one decision per item: the first on its own, the rest in parallel.
+`filter()`, `rank()` and `selectTools()` make one decision per item: the first on its own, the rest in parallel, at most 10 at a time. Change it with `concurrency()`, see [Rate Limits](README.md#rate-limits).
 
 ## Pick
 

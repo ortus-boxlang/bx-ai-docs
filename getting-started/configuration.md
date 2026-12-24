@@ -28,6 +28,7 @@ Settings live in `boxlang.json` under `modules.bxai.settings`. Every setting has
 | `apiKey` | `""` | Key for `provider`. Prefer the `<PROVIDER>_API_KEY` env var |
 | `defaultParams` | `{}` | Request params for every call, such as `model` and `temperature` |
 | `timeout` | `90` | Request timeout in seconds |
+| `retries` | `3` | Times a rate limited request is sent again, see [Retries](#retries). Since 3.9.0 |
 | `returnFormat` | `"single"` | What `aiChat()` returns: `single`, `all`, `raw`, `json` or `xml` |
 
 ## Providers
@@ -61,6 +62,39 @@ aiChat( "Summarize this", {}, { profile: "fast" } )
 ```
 
 See [Profiles](../main-components/profiles.md) for agents, switching and listing.
+
+## Retries
+
+Since 3.9.0, on **BoxLang 1.20 or later**. A rate limited or unavailable request is sent again, up to 3 times by default. Older BoxLang versions send each request once.
+
+```javascript
+aiChat( "Hello", {}, { retries: 5 } )      // this call only
+aiChat( "Hello", {}, { retries: 0 } )      // off
+aiImage().prompt( "A red fox" ).retries( 2 ).generate()
+```
+
+```json
+"retries": 3,
+"providers": {
+  "openai": { "retries": 5 }
+}
+```
+
+The call wins, then the provider's settings, then `retries`, then 3. [Decisions](../main-components/decisions/README.md#rate-limits) can also set `providers.<name>.decisions.retries`.
+
+| Request | Retried on |
+|---|---|
+| Sends data: chat, embeddings, images, audio | 429, 503 |
+| Reads data (GET): model lists, lookups | 408, 429, 502, 503, 504 |
+
+A write is not retried on a timeout or gateway error, because it may already have run.
+
+It waits as long as the `Retry-After` header says, else 1, 2 and 4 seconds, never more than 30. If the provider asks for longer, the request fails at once.
+
+* Vector memories, MCP clients, web search, document loaders and the HTTP tool use the global `retries` setting only.
+* Never retried: Ollama streaming, AWS credential lookups, MCP sign in and availability checks.
+* [`RetryMiddleware`](../main-components/middleware/retry.md) retries on top of these: 3 and 3 can send one call 16 times.
+* A provider `fallback()` starts only after the retries are used up.
 
 ## Embeddings
 
