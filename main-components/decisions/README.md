@@ -115,8 +115,7 @@ aiDecide().provider( "openai" ).image( screenshotUrl ).yesNo( "hasError", "Does 
     "defaultProvider": "typesafe",
     "defaultModel": "",
     "defaultApiKey": "",
-    "concurrency": 10,
-    "retries": 3
+    "concurrency": 10
 }
 ```
 
@@ -146,7 +145,7 @@ aiDecide().consensus( [ "typesafe", "openai" ] ).yesNo( "isSpam", "Is this spam?
 aiDecide().concurrency( 5 ).retries( 2 ).filter( messages, "Is this spam?" )
 ```
 
-Both can also be set for one provider. The call wins over the provider settings, which win over the `decisions` settings.
+Both can also be set for one provider. For concurrency the call wins over the provider settings, which win over the `decisions` settings. Retries follow the [module order](../../getting-started/configuration.md#retries), with `providers.<name>.decisions.retries` and `decisions.retries` checked for decisions only.
 
 ```json
 "providers": {

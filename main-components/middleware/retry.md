@@ -63,5 +63,6 @@ agent = aiAgent(
 
 ## Notes
 
+- Since 3.9.0 the HTTP requests are [retried on their own](../../getting-started/configuration.md#retries) on BoxLang 1.20+. The two multiply: set `retries: 0` on the call, or lower `maxRetries`, to avoid long waits.
 - Retries are applied to exceptions only; successful responses are returned immediately.
 - Non-retryable exception types are matched case-insensitively via list lookup.
