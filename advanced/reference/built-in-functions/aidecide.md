@@ -53,6 +53,7 @@ aiDecide( state, questions, params, options )
 | `getProbability( name, option )` | 0 to 1 |
 | `getChoice( name )`, `getScore( name )`, `getConfidence( name )` | The answer |
 | `match( name )` | A matcher: `above()`, `whenIs()`, `otherwise()` |
+| `getMissing()` | Consensus providers that failed or refused a question |
 | `getUsage()`, `getRaw()`, `toStruct()` | Token usage, provider response, plain data |
 
 ## Errors

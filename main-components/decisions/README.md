@@ -129,6 +129,7 @@ aiDecide().consensus( [ "typesafe", "openai" ] ).yesNo( "isSpam", "Is this spam?
 ```
 
 * Fallback and consensus providers use their own model and `<PROVIDER>_API_KEY`. The first provider's key, endpoint and headers are never sent to them.
+* OpenAI decisions use `options.decisionURL`, not `baseURL`: set it when you go through a proxy.
 * A question that a provider refuses counts as not answered: reading it throws `DecisionUnanswered`.
 
 ## 📏 Evals

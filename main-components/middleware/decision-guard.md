@@ -50,7 +50,9 @@ Write every question so that **yes means risky**. A check you do not set is skip
 | Tool call | The run suspends. Resume with `agent.resume( "approve", threadId )` | The call is blocked and the model is told why |
 | Output | The text is withheld | The text is withheld |
 
-A check that fails or is refused is never an allow: it goes to review.
+A check that fails or is refused is never an allow: it goes to review. The same applies to a `consensus()` with a member that did not answer.
+
+Users and the model see a generic message. The score, question and any provider error stay in the audit trail.
 
 ## Audit and Shadow Mode
 
@@ -68,4 +70,9 @@ Every check also fires `onAIDecisionGuard`.
 
 * A suspended **input** cannot be resumed.
 * Output is checked on non streaming calls only.
+* A rejected input on `agent.stream()` sends no chunks.
 * A model can be wrong. Keep hard rules, such as [GuardrailMiddleware](guardrail.md) blocked tools, for what must never happen.
+
+{% hint style="warning" %}
+List hard rules **before** this guard. The first middleware to stop a call wins, and resuming an approved call does not run the checks again.
+{% endhint %}
