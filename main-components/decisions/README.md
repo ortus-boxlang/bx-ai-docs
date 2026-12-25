@@ -139,6 +139,40 @@ aiDecide().consensus( [ "typesafe", "openai" ] ).yesNo( "isSpam", "Is this spam?
 * OpenAI decisions use `options.decisionURL`, not `baseURL`: set it when you go through a proxy.
 * A question that a provider refuses counts as not answered: reading it throws `DecisionUnanswered`.
 
+## 🔎 Second Opinions
+
+`escalateTo()` asks a second provider, only about the answers the first one was unsure of:
+
+```javascript
+triage = aiDecide().provider( "typesafe" )
+    .yesNo( "isSpam", "Is this spam?" )
+    .escalateTo( "openai", { between : [ 0.3, 0.7 ], minConfidence : 0.6 } )
+
+result = triage.run( message )
+result.getEscalated()          // [ "isSpam" ] when the first answer was unsure
+result.getAnswer( "isSpam" )   // { type, probability, provider, model }
+result.getTrace( "isSpam" )    // [ { provider, model, used, probability }, ... ]
+```
+
+* A yes/no answer is unsure when its probability is inside `between`, a choice or score when its confidence is under `minConfidence`. A refusal is unsure too.
+* The second answer replaces the first. There is no third step.
+* The third argument holds the second provider's request options and its `model`. To escalate to the same provider, pass a bigger `model`.
+* When the second provider fails or refuses, the first answer stays and the provider is listed in `getMissing()`, so the guard sends it to review.
+
+| Method | When another provider is asked |
+| --- | --- |
+| `fallback()` | The call failed |
+| `consensus()` | Always, and the probabilities are averaged |
+| `escalateTo()` | The answer was unsure |
+
+## 🧾 Who Answered
+
+Every answer carries its `provider` and `model`. `getTrace( name )` lists each provider that was asked about a question, including a failed `fallback()` provider with its `error` and every answer of a `consensus()`.
+
+{% hint style="warning" %}
+Errors in the trace can hold internal details. Do not show them to end users. `toStruct()` leaves the trace out.
+{% endhint %}
+
 ## 🚦 Rate Limits
 
 `filter()`, `rank()` and `selectTools()` judge each item with its own request. At most **10** items are in flight at once.
@@ -162,18 +196,28 @@ Both can also be set for one provider. For concurrency the call wins over the pr
 
 ## 📏 Evals
 
-Measure a decision before you trust it:
+Measure a decision before you trust it. Samples are examples you label yourself: the content, and the right answer for each question.
 
 ```javascript
-report = triage.evals( [
+samples = [
     { input: "Buy followers now", expected: { isSpam: true } },
     { input: "Can I get a quote?", expected: { isSpam: false, intent: "sales" } }
-] ).threshold( 0.7 ).report()
+]
 
-report.accuracy
-report.questions.isSpam.falsePositives
-report.failures
+report = triage.evals( samples ).thresholds( [ 0.5, 0.7, 0.9 ] ).report()
+
+report.accuracy                            // at threshold(), 0.5 by default
+report.questions.isSpam.bestThreshold
+report.questions.isSpam.thresholds         // [ { threshold, accuracy, falsePositives, falseNegatives, ... } ]
+report.failures                            // wrong answers
+report.errors                              // samples that could not be judged
 ```
+
+* `expected` takes `true` or `false` for yes/no, the option for a choice and the level number for a score.
+* Label real content by hand. A model that labels its own test proves nothing.
+* Each sample is one call, however many thresholds you compare. Samples run in parallel up to `concurrency()`.
+* A failed sample goes to `errors` and is left out of the counts, so check it before trusting `accuracy`. A bad question or a provider without decisions still throws.
+* A tie for `bestThreshold` goes to the one closest to 0.5.
 
 ## 🧪 Testing Without a Provider
 
