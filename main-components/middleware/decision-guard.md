@@ -62,7 +62,11 @@ guard.checkInput( "Is this abusive?", { reviewAbove: 0.7, rejectAbove: 0.95 } )
 
 A check that fails or is refused is never an allow: it goes to review. The same applies to a `consensus()` with a member that did not answer.
 
-Users and the model see a generic message. The score, question and any provider error stay in the audit trail.
+The sender of an input and the model see a generic message. The score, question and any provider error stay in the audit trail.
+
+Thresholds are numbers from 0 to 1. Anything else throws `InvalidArgument`.
+
+The output check also covers Claude thinking and [structured output](output-guard.md#structured-output). A risky structured output is replaced with `{ "withheld": "..." }`.
 
 ## Audit and Shadow Mode
 
@@ -71,10 +75,12 @@ Start with `shadow()` to tune thresholds against real traffic without blocking a
 ```javascript
 guard.shadow()
 // ...run the agent...
-guard.getAuditTrail()   // [ { stage, toolName, question, provider, model, probability, action, reason, shadow, timestamp } ]
+guard.getAuditTrail()   // [ { stage, toolName, question, provider, model, probability, action, reason, shadow, timestamp, agentName, runId, threadId, userId } ]
 ```
 
-Every check also fires `onAIDecisionGuard`.
+Every check also fires `onAIDecisionGuard`. The trail keeps the newest 1,000 checks, set with `new DecisionGuardMiddleware( auditLimit: 1000 )`. 0 keeps none. Listen to the event to keep them all.
+
+A suspended tool call has a `reason` in `pendingActions`, with the question and score. Show it only to people who may approve.
 
 ## Limits
 
