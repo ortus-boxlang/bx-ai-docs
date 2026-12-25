@@ -62,7 +62,11 @@ guard.checkInput( "Is this abusive?", { reviewAbove: 0.7, rejectAbove: 0.95 } )
 
 A check that fails or is refused is never an allow: it goes to review. The same applies to a `consensus()` with a member that did not answer.
 
-Users and the model see a generic message. The score, question and any provider error stay in the audit trail.
+The sender of an input and the model see a generic message. The score, question and any provider error stay in the audit trail.
+
+Thresholds are numbers from 0 to 1. Anything else throws `InvalidArgument`.
+
+The output check also covers Claude thinking and [structured output](output-guard.md#structured-output). A risky structured output is replaced with `{ "withheld": "..." }`.
 
 ## Audit and Shadow Mode
 

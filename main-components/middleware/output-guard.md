@@ -78,3 +78,7 @@ agent = aiAgent(
 - Invalid actions throw `InvalidAction` at construction.
 - Streaming is detection-oriented: `afterLLMCall` runs once the stream has already emitted chunks.
 - String-only agent responses cannot always be rewritten in `afterAgentRun`; redaction reliability is strongest at `afterLLMCall`.
+
+## Structured Output
+
+Claude and Bedrock return structured output as the input of a tool call. The output guards read it too, including [LLMGuardMiddleware](llm-guard.md) and [DecisionGuardMiddleware](decision-guard.md). A redaction that no longer leaves a JSON object replaces the whole output with `{ "withheld": "..." }`.

@@ -173,6 +173,10 @@ Every answer carries its `provider` and `model`. `getTrace( name )` lists each p
 Errors in the trace can hold internal details. Do not show them to end users. `toStruct()` leaves the trace out.
 {% endhint %}
 
+## 🔑 Keys in Pipelines
+
+In a pipeline with a chat model or agent, an `apiKey`, URL or header passed to the run belongs to that model. A decision step gets them only when the options also name its `provider`.
+
 ## 🚦 Rate Limits
 
 `filter()`, `rank()` and `selectTools()` judge each item with its own request. At most **10** items are in flight at once.
