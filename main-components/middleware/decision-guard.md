@@ -75,10 +75,12 @@ Start with `shadow()` to tune thresholds against real traffic without blocking a
 ```javascript
 guard.shadow()
 // ...run the agent...
-guard.getAuditTrail()   // [ { stage, toolName, question, provider, model, probability, action, reason, shadow, timestamp } ]
+guard.getAuditTrail()   // [ { stage, toolName, question, provider, model, probability, action, reason, shadow, timestamp, agentName, runId, threadId, userId } ]
 ```
 
-Every check also fires `onAIDecisionGuard`.
+Every check also fires `onAIDecisionGuard`. The trail keeps the newest 1,000 checks, set with `new DecisionGuardMiddleware( auditLimit: 1000 )`. 0 keeps none. Listen to the event to keep them all.
+
+A suspended tool call has a `reason` in `pendingActions`, with the question and score. Show it only to people who may approve.
 
 ## Limits
 
