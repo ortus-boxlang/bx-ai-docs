@@ -109,7 +109,7 @@ It waits as long as the `Retry-After` header says, else 1, 2 and 4 seconds, neve
 Since 3.9.0. Defaults for [`aiDecide()`](../main-components/decisions/README.md):
 
 ```json
-"decisions": { "defaultProvider": "typesafe", "defaultModel": "", "defaultApiKey": "" }
+"decisions": { "defaultProvider": "typesafe", "defaultModel": "", "defaultApiKey": "", "concurrency": 10 }
 ```
 
 ## Logging

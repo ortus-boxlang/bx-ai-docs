@@ -180,6 +180,33 @@ coordinator.run( "Write the report", {}, { userId: "alice", conversationId: "rep
 // researcher and writer run for alice / report-1, using their own memory for that scope
 ```
 
+## Handing a Whole Turn to a Sub-Agent (v3.9+)
+
+A delegation tool lets the model call a sub-agent in the middle of its own answer. `options.delegateTo` skips that: the named sub-agent answers the whole turn, and the parent's model is not called.
+
+```javascript
+coordinator.run( "Where is my invoice?", {}, { delegateTo: "billing" } )
+
+coordinator.stream( chunk => print( chunk.choices?.first()?.delta?.content ?: "" ), "Where is my invoice?", {}, { delegateTo: "billing" } )
+```
+
+* The sub-agent reads the conversation so far, without the parent's instructions, and runs with its own instructions, tools and model.
+* It gets the run's `userId`, `conversationId` and `returnFormat`. Other options, such as `profile`, are not passed on.
+* Its answer is kept in the parent's memory.
+* A name that is not one of the sub-agents throws `InvalidArgument`.
+* A delegated run cannot wait for an approval: a call that needs one ends the run as cancelled.
+
+A listener of `beforeAIAgentRun` can set the option, to route each message:
+
+```javascript
+BoxRegisterInterceptor( data => {
+    // parentRunId is set on a delegated run, so it is not routed again
+    if ( !len( data.parentRunId ?: "" ) && data.messages.last().content.toString().findNoCase( "invoice" ) ) {
+        data.options.delegateTo = "billing"
+    }
+}, "beforeAIAgentRun" )
+```
+
 ## Sub-Agents with Profiles (v3.7+)
 
 Give a sub-agent its own [profile](../profiles.md) when you create it, for example a stronger model for the researcher:
