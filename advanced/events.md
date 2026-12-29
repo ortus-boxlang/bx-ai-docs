@@ -86,6 +86,13 @@ The event system allows you to **monitor**, **modify**, **validate**, **audit**,
 | 70 | [onAIProfileSwitch](events.md#70-onaiprofileswitch) | An agent switches profile, for good or for one run | `agent`, `from`, `to`, `scope` |
 | 71 | [onMCPRateLimitHit](events.md#71-onmcpratelimithit) | An MCP server blocks a client over its rate limit | `mcpServer`, `serverName`, `key`, `keyType`, `limit`, `window`, `retryAfter`, `requestData` |
 | 72 | [onMCPAuthorizationRequired](events.md#72-onmcpauthorizationrequired) | A person has to sign in to an OAuth protected MCP server, or grant more scope | `client`, `baseURL`, `subject`, `reason`, `challenge`, `scope` |
+| 73 | [onAIAgentRunEnd](events.md#73-onaiagentrunend) | An agent run ends, however it ends (3.9.0) | `runId`, `parentRunId`, `agent`, `agentName`, `threadId`, `userId`, `status`, `errorType`, `ms` |
+| 74 | [onAIToolError](events.md#74-onaitoolerror) | A tool throws (3.9.0) | `tool`, `name`, `errorType`, `ms`, `chatRequest` |
+| 75 | [onAISpeakResponse](events.md#75-onaispeakresponse) | An OpenAI-compatible speech response arrives | `provider`, `operation`, `aiRequest`, `aiResponse` |
+| 76 | [onVectorStore](events.md#76-onvectorstore) | A document is stored in a vector memory | `collection`, `documentId`, `hasMetadata`, `timestamp` |
+| 77 | [onVectorBatchStore](events.md#77-onvectorbatchstore) | Documents are stored in a batch | `collection`, `added`, `failed`, `timestamp` |
+| 78 | [onVectorDelete](events.md#78-onvectordelete) | A document is deleted | `collection`, `documentId`, `timestamp` |
+| 79 | [onVectorDeleteBatch](events.md#79-onvectordeletebatch) | Documents are deleted by filter | `collection`, `count`, `timestamp` |
 
 ### 🔄 Event Lifecycle Diagram
 
@@ -1938,6 +1945,48 @@ BoxRegisterInterceptor( event => {
     writeLog( text: "Guard #event.stage#: #event.action#", log: "ai" )
 }, "onAIDecisionGuard" )
 ```
+
+***
+
+## 🤖 Run End, Tool Error and Store Events
+
+### 73. onAIAgentRunEnd
+
+Fired when an agent run ends, on success and on failure, for `run()` and `stream()`. **Since 3.9.0.**
+
+`status` is `ok`, `waiting` (suspended for an approval), `stopped` (ended by middleware) or `error`, with the exception type in `errorType`. `parentRunId` is set when another agent delegated the run. `ms` is how long it took.
+
+```javascript
+BoxRegisterInterceptor( data => println( "#data.agentName# #data.status# in #data.ms# ms" ), "onAIAgentRunEnd" )
+```
+
+### 74. onAIToolError
+
+Fired when a tool throws. The exception is then thrown on as before. **Since 3.9.0.**
+
+```javascript
+BoxRegisterInterceptor( data => println( "Tool #data.name# failed: #data.errorType#" ), "onAIToolError" )
+```
+
+### 75. onAISpeakResponse
+
+Fired when an OpenAI-compatible provider returns speech: `provider`, `operation`, `aiRequest`, `aiResponse`.
+
+### 76. onVectorStore
+
+Fired after a document is stored in a vector memory: `collection`, `documentId`, `hasMetadata`, `timestamp`.
+
+### 77. onVectorBatchStore
+
+Fired after a batch of documents is stored: `collection`, `added`, `failed`, `timestamp`.
+
+### 78. onVectorDelete
+
+Fired after a document is deleted: `collection`, `documentId`, `timestamp`.
+
+### 79. onVectorDeleteBatch
+
+Fired after documents are deleted by filter: `collection`, `count`, `timestamp`.
 
 ***
 
